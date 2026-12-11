@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train the Model | Level 2 | Artificial Intelligence</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main id="stage" data-screen="intro">
+  <header class="top">
+    <div class="course">Artificial Intelligence</div>
+    <div class="ilm" id="ilmIndicator"></div>
+    <img class="logo" src="img/ulipsu-logo.png" alt="Ulipsu">
+  </header>
+  <section class="brain">
+    <div class="copy" id="copy"></div>
+    <div class="net" id="net" role="img"></div>
+    <div class="pet" id="pet"></div>
+  </section>
+  <section class="work" id="work"></section>
+  <footer class="footer">
+    <button class="btn quiet" id="helpBtn">Help</button>
+    <button class="btn quiet" id="soundBtn" aria-pressed="false">Sound: Off</button>
+    <span class="grow"></span>
+    <button class="btn go" id="nextBtn">Start assessment</button>
+  </footer>
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <h2 id="dialogTitle">How to answer</h2>
+      <p>Wait for the signal to travel from the question to the answers. Choose one option, then select Next.</p>
+      <p>Your answer locks when you move forward. You cannot return to an earlier question.</p>
+      <p>Every answer trains one neuron in Byte’s brain. Three neurons teach Byte one new skill. A lit neuron means answered, not correct. After questions 6, 12 and 18 you will reach a milestone. Submit at the end to see your score.</p>
+      <button class="btn go" id="closeDialog">Got it</button>
+    </div>
+  </div>
+</main>
+<audio id="bgm" src="audio/bgm.wav" preload="auto" loop></audio>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* VOICE  everyday: a classroom assessment, played on tablets and projectors
+   IDEA   the student trains Byte, a robot puppy; each ILM teaches one skill
+   PICTURE Byte and its brain: a neural network, 6 layers (ILMs) of 3 neurons (questions), that lights up
+   COLOUR the two halves of the Ulipsu logo: indigo field above, amber field below, white cards
+   TYPE   the existing brand stacks (Nominee, Gotham Rounded) with offline fallbacks
+   LAYOUT network band on top, question wired to three outputs below; fixed 1920 x 1080 */
+:root{
+  --bar:#140c42;            /* header and footer; keep it dark, the logo text is white */
+  --indigo:#2a2070;
+  --indigo-deep:#1c1452;
+  --indigo-mid:#4a3fa3;
+  --lilac:#b9b1f0;
+  --amber:#ffb727;
+  --amber-pale:#ffd784;
+  --white:#fff;
+  --display:"Nominee","Bahnschrift","DIN Alternate","Trebuchet MS",sans-serif;
+  --body:"Gotham Rounded","Trebuchet MS","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--indigo)}
+body{font-family:var(--body);color:var(--indigo-deep);user-select:none;-webkit-user-select:none}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit}
+
+/* Fixed 1920 x 1080 stage, the standard for all projects. fit() in app.js only scales it. */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);display:flex;flex-direction:column;overflow:hidden;background:var(--indigo)}
+
+.top{flex:none;display:flex;align-items:center;gap:32px;height:104px;padding:0 64px;background:var(--bar);color:var(--white)}
+.course{font:700 34px/1 var(--display)}
+.ilm{padding-left:32px;border-left:3px solid var(--amber);font:700 34px/1.2 var(--display);color:var(--amber)}
+.ilm:empty{display:none}
+.logo{height:64px;display:block;margin-left:auto}
+
+/* Network area */
+.brain{flex:1;display:grid;grid-template:minmax(0,1fr) 410px/44% minmax(0,1fr);grid-template-areas:"copy net" "copy pet";min-height:0;color:var(--white)}
+.copy{grid-area:copy;padding:0 24px 0 110px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.copy h1{font:700 88px/1.02 var(--display);letter-spacing:-.02em}
+.copy p{font-size:30px;line-height:1.45}
+.copy .sub{font:700 34px/1.2 var(--display);color:var(--amber)}
+.net{grid-area:net;position:relative}
+.net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+.edge{stroke:var(--indigo-mid);stroke-width:2.5;opacity:.75}
+.edge.on{stroke:var(--amber);opacity:.85}
+.cell{fill:var(--indigo);stroke:#8378d8;stroke-width:4}
+.cell.on{fill:var(--amber);stroke:var(--amber)}
+.cell.now{fill:var(--white);stroke:var(--white)}
+.halo{fill:none;stroke:var(--white);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+.num{font:700 24px/1 var(--display);fill:var(--lilac);text-anchor:middle;dominant-baseline:central}
+.num.on,.num.now{fill:var(--indigo-deep)}
+.layer{font:700 21px/1 var(--display);fill:var(--lilac);text-anchor:middle}
+.layer.on,.layer.now{fill:var(--white)}
+.score{font:700 30px/1 var(--display);fill:var(--amber);text-anchor:middle}
+.flag{fill:var(--lilac)}
+.flag.on{fill:var(--amber)}
+.pulse{fill:var(--white)}
+.feed{fill:none}
+
+/* Byte the robot puppy */
+.pet{grid-area:pet;position:relative;display:flex;align-items:center;justify-content:center;gap:56px;padding-bottom:14px}
+.byte{flex:none;width:342px;height:380px;overflow:visible}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.tail{transform-box:view-box;transform-origin:256px 340px;animation:wag .45s ease-in-out infinite alternate}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes wag{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+.skills{flex:1;display:grid;gap:22px}
+.skill{display:flex;align-items:center;gap:18px;font:700 25px/1.2 var(--display);color:var(--lilac)}
+.skills:first-child .skill{flex-direction:row-reverse}
+.skill span{flex:none;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;border:4px solid #8378d8}
+.skill svg{width:44px;height:44px;fill:none;stroke:var(--lilac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.skill.on{color:var(--white)}
+.skill.on span{background:var(--amber);border-color:var(--amber)}
+.skill.on svg{stroke:var(--indigo-deep)}
+.lesson{flex:1}
+.lesson small{display:block;font-size:24px;line-height:1.3;color:var(--lilac)}
+.lesson strong{display:block;margin:6px 0 20px;font:700 33px/1.18 var(--display);text-wrap:balance}
+.steps{display:flex;gap:10px}
+.steps i{flex:1;max-width:76px;height:16px;border-radius:8px;background:var(--indigo-mid)}
+.steps i.on{background:var(--amber)}
+.steps i.now{background:linear-gradient(90deg,var(--amber) 50%,var(--indigo-mid) 50%) 100% 0/200% 100%;animation:train 1.6s ease-in-out infinite}
+@keyframes train{0%{background-position:100% 0}70%,100%{background-position:0 0}}
+.fresh{animation:light .7s ease-out both}
+.edge.fresh{stroke-dasharray:1;animation:travel .7s ease-out both}
+@keyframes halo{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+@keyframes light{from{fill:var(--white)}}
+@keyframes travel{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* Amber work area */
+.work{display:none;background:var(--amber)}
+[data-screen=question] .copy{display:none}
+[data-screen=question] .brain{flex:none;height:292px;grid-template:minmax(0,1fr)/570px minmax(0,1fr);grid-template-areas:"pet net"}
+[data-screen=question] .pet{justify-content:flex-start;gap:26px;padding:10px 0 0 56px}
+[data-screen=question] .byte{width:236px;height:204px}
+[data-screen=question] .work{flex:1;display:flex;align-items:center;gap:210px;padding:0 64px;position:relative;min-height:0}
+
+.sample{flex:1.12;position:relative;align-self:center;min-height:400px;display:flex;flex-direction:column;background:var(--white);border-radius:28px;padding:40px 48px 44px}
+.sample .where span:first-child{white-space:nowrap}
+.sample .where{display:flex;justify-content:space-between;gap:24px;font:700 25px/1.2 var(--display);color:var(--indigo-mid);padding-bottom:22px;border-bottom:3px solid #e4e0fa}
+.qtext{margin:auto 0;padding-top:24px;font:700 44px/1.28 var(--display);white-space:pre-line;text-wrap:balance;outline:0}
+.options{flex:1;position:relative;display:flex;flex-direction:column;gap:30px}
+.option{display:flex;align-items:center;gap:26px;min-height:116px;padding:14px 32px 14px 16px;border:5px solid transparent;border-radius:60px;background:var(--white);text-align:left;font-size:32px;line-height:1.22;cursor:pointer;transition:background .2s,color .2s}
+.option .node{flex:none;width:78px;height:78px;border-radius:50%;background:#e4e0fa;transition:background .2s}
+.option .text{transition:opacity .35s}
+.option:hover:not(:disabled){border-color:var(--indigo-mid)}
+.option:disabled{cursor:default;background:var(--amber-pale);color:var(--indigo-deep)}
+.option:disabled .text{opacity:0}
+.option:disabled .node{background:var(--amber)}
+.option.selected{background:var(--indigo);border-color:var(--indigo);color:var(--white)}
+.option.selected .node{background:var(--amber);color:var(--indigo-deep)}
+
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{fill:none;stroke-width:10;stroke-linecap:round}
+.wires .base{stroke:var(--amber-pale)}
+.wires .sig{stroke:var(--indigo);stroke-dasharray:1;stroke-dashoffset:1}
+.wires.ready .sig{stroke-dashoffset:0;opacity:0;transition:opacity .4s}
+.wires.ready .sig.chosen{opacity:1;stroke-width:14;animation:travel .35s ease-out;transition:none}
+
+/* Report */
+[data-screen=report] .brain{flex:none;height:520px;grid-template:auto minmax(0,1fr)/440px minmax(0,1fr);grid-template-areas:"pet copy" "pet net"}
+[data-screen=report] .pet{align-items:flex-end;padding:0 0 22px 40px}
+[data-screen=report] .copy{padding:26px 48px 10px;gap:10px}
+[data-screen=report] .copy h1{font-size:64px}
+[data-screen=report] .copy p{font-size:28px;color:var(--lilac)}
+[data-screen=report] .work{flex:1;display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:72px;padding:0 64px}
+.award{display:flex;align-items:center;gap:28px}
+.award svg{flex:none;width:240px;height:220px}
+.award strong{display:block;margin-bottom:8px;font:700 48px/1.05 var(--display)}
+.award span,.figures span{font-size:26px}
+.figures{display:grid;gap:22px}
+.figures strong{display:block;font:700 56px/1 var(--display);white-space:nowrap}
+.levels{background:var(--white);border-radius:28px;padding:32px 40px 36px}
+.levels h2{font:700 32px/1.2 var(--display);margin-bottom:22px}
+.bar{display:grid;grid-template-columns:270px minmax(0,1fr) 90px;align-items:center;gap:20px;font-size:27px;line-height:1.2}
+.bar+.bar{margin-top:20px}
+.bar i{display:block;height:30px;border-radius:15px;background:#e4e0fa;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--indigo);border-radius:15px}
+.bar em{font:700 27px/1 var(--display);text-align:right;white-space:nowrap}
+
+/* Footer and controls */
+.footer{flex:none;display:flex;align-items:center;gap:20px;height:116px;padding:0 64px;background:var(--bar);color:var(--white)}
+.grow{flex:1}
+.btn{min-height:72px;padding:0 34px;border-radius:36px;border:4px solid transparent;font:700 28px/1 var(--display);cursor:pointer;white-space:nowrap}
+.btn.quiet{background:none;border-color:currentColor}
+.btn.quiet:hover:not(:disabled){background:#ffffff2b}
+.btn.go{min-width:240px;background:var(--amber);color:var(--indigo-deep)}
+.btn.go:hover:not(:disabled){background:var(--amber-pale)}
+.btn:active:not(:disabled),.option:active:not(:disabled){transform:translateY(2px)}
+.btn:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:6px solid var(--indigo-mid);outline-offset:5px}
+.top~.brain~.footer :focus-visible{outline-color:currentColor}
+
+.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#140d40cc}
+.dialog{width:min(900px,88%);background:var(--white);border-radius:28px;padding:52px 56px;display:grid;gap:22px;justify-items:start}
+.dialog h2{font:700 48px/1.1 var(--display)}
+.dialog p{font-size:29px;line-height:1.45}
+.dialog .btn{margin-top:10px}
+
+@media(prefers-reduced-motion:reduce){
+  .eye,.tail,.steps i.now,.halo,.fresh,.edge.fresh,.wires.ready .sig.chosen{animation:none}
+  .edge.fresh{stroke-dasharray:none}
+}
